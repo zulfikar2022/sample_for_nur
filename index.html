@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testing</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const root = document.getElementById("root");
+
+      fetch("imagesStorage.json")
+        .then((response) => response.json())
+        .then((data) => {
+          for (let i = 0; i < data.length; i++) {
+            const prevImageTag = document.createElement("img");
+            const nextImageTag = document.createElement("img");
+            const serialNumber = document.createElement("p");
+            serialNumber.textContent = `Image Set ${i + 1}`;
+            root.appendChild(serialNumber);
+            const theArray = Object.entries(data[i])[0];
+            prevImageTag.src = theArray[0];
+            nextImageTag.src = theArray[1];
+            console.log(theArray);
+
+            const newDiv = document.createElement("div");
+            newDiv.appendChild(prevImageTag);
+            newDiv.appendChild(nextImageTag);
+            root.appendChild(newDiv);
+          }
+        })
+        .catch((error) => console.error("Error loading JSON:", error));
+    </script>
+  </body>
+</html>
